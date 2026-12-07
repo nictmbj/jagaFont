@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaga Handwriting — Doc to Custom A4 PDF</title>
+  <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root { --bg:#f1f5f9; --surface:#fff; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; --primary:#2563eb; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    header { background:var(--surface); border-bottom:1px solid var(--border); padding:1rem 1.5rem; }
+    header h1 { margin:0; font-size:1.3rem; }
+    header p { margin:0.25rem 0 0; color:var(--muted); font-size:0.9rem; }
+    .layout { display:grid; grid-template-columns:340px 1fr; gap:1.25rem; padding:1.25rem; max-width:1360px; margin:0 auto; align-items:start; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.15rem; display:flex; flex-direction:column; gap:1rem; }
+    label { font-weight:600; font-size:0.86rem; display:block; margin-bottom:0.3rem; }
+    .drop-zone { border:2px dashed #cbd5e1; border-radius:10px; padding:1rem; text-align:center; background:#f8fafc; cursor:pointer; }
+    .drop-zone.dragover { border-color:var(--primary); background:#eff6ff; }
+    select, textarea, input[type="range"] { width:100%; font-family:inherit; }
+    select, textarea { padding:0.5rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.88rem; }
+    .btn { padding:0.7rem 1rem; border:none; border-radius:8px; font-weight:600; cursor:pointer; background:var(--primary); color:#fff; font-size:0.92rem; }
+    .btn:disabled { opacity:0.55; cursor:not-allowed; }
+    .preview-area { display:flex; flex-direction:column; gap:1rem; align-items:center; }
+    .page-canvas { background:#fff; box-shadow:0 8px 24px rgba(15,23,42,0.12); max-width:100%; height:auto; }
+    .meta { font-size:0.85rem; color:var(--muted); font-weight:600; }
+    @media (max-width:920px) { .layout { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Jaga Handwriting — Doc to Multi-Page A4 PDF</h1>
+    <p>Converts any Word (.docx) or text document into your custom ballpoint-pen handwriting style across multiple A4 pages.</p>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <div>
+        <label>1. Upload Word Document (.docx / .txt)</label>
+        <div id="dropZone" class="drop-zone">
+          <input type="file" id="fileInput" accept=".docx,.txt" hidden />
+          <div>Drop <strong>.docx</strong> here or <u>browse</u></div>
+          <div id="fileName" style="font-size:0.8rem;color:#0f766e;margin-top:0.35rem;"></div>
+        </div>
+      </div>
+
+      <div>
+        <label for="paperStyle">2. Paper Style</label>
+        <select id="paperStyle">
+          <option value="ruled">Ruled Notebook</option>
+          <option value="plain">Plain White A4</option>
+          <option value="grid">Grid Paper</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="inkColor">3. Ink Color</label>
+        <select id="inkColor">
+          <option value="#1e3a8a">Blue Ballpoint</option>
+          <option value="#111827">Black Pen</option>
+          <option value="#14532d">Dark Green</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="fontSize">4. Writing Size: <span id="sizeVal">24</span>px</label>
+        <input type="range" id="fontSize" min="18" max="34" value="24" />
+      </div>
+
+      <div>
+        <label for="textEditor">5. Document Text</label>
+        <textarea id="textEditor" rows="7" placeholder="Upload a .docx file or type here..."></textarea>
+      </div>
+
+      <button id="downloadPdfBtn" class="btn">Download Multi-Page A4 PDF</button>
+    </aside>
+
+    <section class="preview-area">
+      <div class="meta" id="pageMeta">Page 1 of 1 (A4: 210 × 297 mm)</div>
+      <div id="pagesContainer" style="display:flex;flex-direction:column;gap:1.25rem;align-items:center;"></div>
+    </section>
+  </main>
+
+  <script src="glyphs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
